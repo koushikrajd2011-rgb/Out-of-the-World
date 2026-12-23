@@ -77,7 +77,7 @@ window.addEventListener("scroll", () => {
 
 warpVideo.addEventListener("timeupdate", () => {
     if (warpVideo.duration) {
-        warpVideo.playbackRate = 3.5 + (warpVideo.currentTime / warpVideo.duration) * 2;
+        warpVideo.playbackRate = 3.5 + (warpVideo.currentTime / warpVideo.duration) * 3.5;
     }
 });
 
