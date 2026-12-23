@@ -90,8 +90,6 @@ body {
     z-index: 3;
 }
 
-/* PLANETS */
-
 .solar-system-frame {
     position: absolute;
     width: min(100vw, 133.333vh);
@@ -137,8 +135,6 @@ body {
 .uranus { left: 69.3%; top: 23.4%; width: 13%; height: 17%; }
 .neptune { left: 81.3%; top: 20.2%; width: 12%; height: 16%; }
 
-/* TOOLTIP */
-
 .planet-tooltip {
     display: none;
     position: fixed;
@@ -162,8 +158,6 @@ body {
 
 .planet-tooltip p { color: #ddd; }
 
-/* WARP VIDEO */
-
 #fastrvl {
     position: fixed;
     inset: 0;
@@ -176,8 +170,6 @@ body {
 }
 
 #fastrvl.playing { opacity: 1; }
-
-/* PROGRESS */
 
 .progress-track {
     flex: 1;
