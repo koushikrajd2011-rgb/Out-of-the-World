@@ -1,7 +1,7 @@
 const camera = document.querySelector(".camera");
 const scenes = document.querySelectorAll(".scene");
 const tooltip = document.getElementById("planetTooltip");
-const warpVideo = document.getElementById("fastrvl");
+const fastrvl = document.getElementById("fastrvl");
 
 const names = ["EARTH", "SOLAR SYSTEM", "MILKY WAY", "VIRGO SUPERCLUSTER", "COSMIC WEB", "DEEP UNIVERSE", "BLACK HOLE"];
 
@@ -32,11 +32,11 @@ function startWarp() {
     if (cooling) return;
     cooling = true;
 
-    warpVideo.pause();
-    warpVideo.currentTime = 0;
-    warpVideo.playbackRate = 3.5;
+    fastrvl.pause();
+    fastrvl.currentTime = 0;
+    fastrvl.playbackRate = 3.5;
 
-    Object.assign(warpVideo.style, {
+    Object.assign(fastrvl.style, {
         position: "fixed",
         inset: "0",
         width: "100%",
@@ -49,16 +49,16 @@ function startWarp() {
         transition: "opacity .45s, transform .8s, filter .45s"
     });
 
-    warpVideo.classList.add("playing");
+    fastrvl.classList.add("playing");
 
-    warpVideo.play().then(() => {
+    fastrvl.play().then(() => {
         requestAnimationFrame(() => {
-            warpVideo.style.opacity = "1";
-            warpVideo.style.transform = "scale(1)";
-            warpVideo.style.filter = "blur(0)";
+            fastrvl.style.opacity = "1";
+            fastrvl.style.transform = "scale(1)";
+            fastrvl.style.filter = "blur(0)";
         });
     }).catch(() => {
-        warpVideo.classList.remove("playing");
+        fastrvl.classList.remove("playing");
         cooling = false;
     });
 }
@@ -75,19 +75,19 @@ window.addEventListener("scroll", () => {
     lastTime = now;
 });
 
-warpVideo.addEventListener("timeupdate", () => {
-    if (warpVideo.duration) {
-        warpVideo.playbackRate = 3.5 + (warpVideo.currentTime / warpVideo.duration) * 3.5;
+fastrvl.addEventListener("timeupdate", () => {
+    if (fastrvl.duration) {
+        fastrvl.playbackRate = 3.5 + (fastrvl.currentTime / fastrvl.duration) * 3.5;
     }
 });
 
-warpVideo.addEventListener("ended", () => {
-    warpVideo.style.opacity = "0";
-    warpVideo.style.transform = "scale(1.3)";
-    warpVideo.style.filter = "blur(14px)";
+fastrvl.addEventListener("ended", () => {
+    fastrvl.style.opacity = "0";
+    fastrvl.style.transform = "scale(1.3)";
+    fastrvl.style.filter = "blur(14px)";
 
     setTimeout(() => {
-        warpVideo.classList.remove("playing");
+        fastrvl.classList.remove("playing");
         cooling = false;
     }, 450);
 });
