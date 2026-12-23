@@ -1,7 +1,7 @@
 const camera = document.querySelector(".camera");
 const scenes = document.querySelectorAll(".scene");
 const tooltip = document.getElementById("planetTooltip");
-const warpVideo = document.getElementById("warpVideo");
+const warpVideo = document.getElementById("fastrvl");
 
 const names = ["EARTH", "SOLAR SYSTEM", "MILKY WAY", "VIRGO SUPERCLUSTER", "COSMIC WEB", "DEEP UNIVERSE", "BLACK HOLE"];
 
@@ -28,43 +28,85 @@ function updateJourney() {
 
 let lastY = scrollY, lastTime = performance.now(), cooling = false;
 
+function startWarp() {
+    if (cooling) return;
+    cooling = true;
+
+    warpVideo.pause();
+    warpVideo.currentTime = 0;
+    warpVideo.playbackRate = 3.5;
+
+    Object.assign(warpVideo.style, {
+        position: "fixed",
+        inset: "0",
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        zIndex: "15",
+        opacity: "0",
+        transform: "scale(1.35)",
+        filter: "blur(12px)",
+        transition: "opacity .45s, transform .8s, filter .45s"
+    });
+
+    warpVideo.classList.add("playing");
+
+    warpVideo.play().then(() => {
+        requestAnimationFrame(() => {
+            warpVideo.style.opacity = "1";
+            warpVideo.style.transform = "scale(1)";
+            warpVideo.style.filter = "blur(0)";
+        });
+    }).catch(() => {
+        warpVideo.classList.remove("playing");
+        cooling = false;
+    });
+}
+
 window.addEventListener("scroll", () => {
     updateJourney();
 
     const now = performance.now();
     const speed = Math.abs(scrollY - lastY) / Math.max(now - lastTime, 1);
 
-    if (speed > 1.2 && !cooling) {
-        cooling = true;
-        warpVideo.currentTime = 0;
-        warpVideo.classList.add("playing");
-        warpVideo.play().catch(() => {
-            warpVideo.classList.remove("playing");
-            cooling = false;
-        });
-    }
+    if (speed > 1.2) startWarp();
 
     lastY = scrollY;
     lastTime = now;
 });
 
-warpVideo.addEventListener("ended", () => {
-    warpVideo.classList.remove("playing");
-    cooling = false;
+warpVideo.addEventListener("timeupdate", () => {
+    if (warpVideo.duration) {
+        warpVideo.playbackRate = 3.5 + (warpVideo.currentTime / warpVideo.duration) * 2;
+    }
 });
 
-document.querySelectorAll(".planet").forEach(planet => {
-    planet.addEventListener("mouseenter", () => {
-        tooltip.innerHTML = `<strong>${planet.dataset.name}</strong><p>${planet.dataset.description}</p>`;
-        tooltip.style.display = "block";
-    });
+warpVideo.addEventListener("ended", () => {
+    warpVideo.style.opacity = "0";
+    warpVideo.style.transform = "scale(1.3)";
+    warpVideo.style.filter = "blur(14px)";
 
-    planet.addEventListener("mousemove", e => {
-        tooltip.style.left = Math.min(e.clientX + 18, innerWidth - 238) + "px";
-        tooltip.style.top = Math.min(e.clientY + 18, innerHeight - 140) + "px";
-    });
+    setTimeout(() => {
+        warpVideo.classList.remove("playing");
+        cooling = false;
+    }, 450);
+});
 
-    planet.addEventListener("mouseleave", () => tooltip.style.display = "none");
+function showTooltip(item, e) {
+    tooltip.innerHTML = `<strong>${item.dataset.name || item.alt}</strong><p>${item.dataset.description}</p>`;
+    tooltip.style.display = "block";
+    moveTooltip(e);
+}
+
+function moveTooltip(e) {
+    tooltip.style.left = Math.min(e.clientX + 18, innerWidth - 238) + "px";
+    tooltip.style.top = Math.min(e.clientY + 18, innerHeight - 140) + "px";
+}
+
+document.querySelectorAll(".scene img, .planet").forEach(item => {
+    item.addEventListener("mouseenter", e => showTooltip(item, e));
+    item.addEventListener("mousemove", moveTooltip);
+    item.addEventListener("mouseleave", () => tooltip.style.display = "none");
 });
 
 updateJourney();
