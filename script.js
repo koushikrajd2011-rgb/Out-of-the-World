@@ -1,126 +1,70 @@
-const journey = document.querySelector(".journey");
 const camera = document.querySelector(".camera");
 const scenes = document.querySelectorAll(".scene");
+const tooltip = document.getElementById("planetTooltip");
+const warpVideo = document.getElementById("warpVideo");
+
+const names = ["EARTH", "SOLAR SYSTEM", "MILKY WAY", "VIRGO SUPERCLUSTER", "COSMIC WEB", "DEEP UNIVERSE", "BLACK HOLE"];
 
 const locationText = document.getElementById("location");
 const progressText = document.getElementById("progressText");
 const progressFill = document.getElementById("progressFill");
 
-const tooltip = document.getElementById("planetTooltip");
-
-const sceneNames = [
-    "EARTH",
-    "SOLAR SYSTEM",
-    "MILKY WAY",
-    "VIRGO SUPERCLUSTER",
-    "COSMIC WEB",
-    "DEEP UNIVERSE",
-    "BLACK HOLE"
-];
-
-let lastScroll = window.scrollY;
-let lastTime = performance.now();
-let warpCooldown = false;
-
 function updateJourney() {
-    const scrollable = journey.offsetHeight - window.innerHeight;
-
-    const progress = Math.max(
-        0,
-        Math.min(1, window.scrollY / scrollable)
-    );
-
+    const progress = Math.max(0, Math.min(1, scrollY / (document.querySelector(".journey").offsetHeight - innerHeight)));
     const stage = progress * (scenes.length - 1);
-    const currentScene = Math.round(stage);
+    const current = Math.round(stage);
 
-    scenes.forEach((scene, index) => {
-        const distance = Math.abs(stage - index);
-
+    scenes.forEach((scene, i) => {
+        const distance = Math.abs(stage - i);
         scene.style.opacity = Math.max(0, 1 - distance * 2);
-        scene.style.transform = `scale(${1 + distance * 0.06})`;
-
-        if (index === currentScene) {
-            scene.classList.add("active");
-        } else {
-            scene.classList.remove("active");
-        }
+        scene.style.transform = `scale(${1 + distance * .06})`;
+        scene.classList.toggle("active", i === current);
     });
 
-    locationText.textContent = sceneNames[currentScene];
-
-    progressText.textContent =
-        String(currentScene + 1).padStart(2, "0") +
-        " / " +
-        String(scenes.length).padStart(2, "0");
-
+    locationText.textContent = names[current];
+    progressText.textContent = `${String(current + 1).padStart(2, "0")} / 07`;
     progressFill.style.width = `${progress * 100}%`;
 }
 
-function triggerWarp() {
-    if (warpCooldown) return;
-
-    warpCooldown = true;
-    camera.classList.remove("warping");
-
-    void camera.offsetWidth;
-
-    camera.classList.add("warping");
-
-    setTimeout(() => {
-        camera.classList.remove("warping");
-        warpCooldown = false;
-    }, 600);
-}
+let lastY = scrollY, lastTime = performance.now(), cooling = false;
 
 window.addEventListener("scroll", () => {
     updateJourney();
 
     const now = performance.now();
-    const currentScroll = window.scrollY;
+    const speed = Math.abs(scrollY - lastY) / Math.max(now - lastTime, 1);
 
-    const distance = Math.abs(currentScroll - lastScroll);
-    const elapsed = now - lastTime;
-
-    const speed = distance / Math.max(elapsed, 1);
-
-    if (distance > 100 && speed > 1.2) {
-        triggerWarp();
+    if (speed > 1.2 && !cooling) {
+        cooling = true;
+        warpVideo.currentTime = 0;
+        warpVideo.classList.add("playing");
+        warpVideo.play().catch(() => {
+            warpVideo.classList.remove("playing");
+            cooling = false;
+        });
     }
 
-    lastScroll = currentScroll;
+    lastY = scrollY;
     lastTime = now;
 });
 
+warpVideo.addEventListener("ended", () => {
+    warpVideo.classList.remove("playing");
+    cooling = false;
+});
+
 document.querySelectorAll(".planet").forEach(planet => {
-
     planet.addEventListener("mouseenter", () => {
-        tooltip.innerHTML = `
-            <strong>${planet.dataset.name}</strong>
-            <p>${planet.dataset.description}</p>
-        `;
-
+        tooltip.innerHTML = `<strong>${planet.dataset.name}</strong><p>${planet.dataset.description}</p>`;
         tooltip.style.display = "block";
     });
 
-    planet.addEventListener("mousemove", event => {
-        let x = event.clientX + 18;
-        let y = event.clientY + 18;
-
-        // Keep the box inside the screen
-        if (x + 220 > window.innerWidth) {
-            x = event.clientX - 238;
-        }
-
-        if (y + 120 > window.innerHeight) {
-            y = event.clientY - 130;
-        }
-
-        tooltip.style.left = x + "px";
-        tooltip.style.top = y + "px";
+    planet.addEventListener("mousemove", e => {
+        tooltip.style.left = Math.min(e.clientX + 18, innerWidth - 238) + "px";
+        tooltip.style.top = Math.min(e.clientY + 18, innerHeight - 140) + "px";
     });
 
-    planet.addEventListener("mouseleave", () => {
-        tooltip.style.display = "none";
-    });
-
+    planet.addEventListener("mouseleave", () => tooltip.style.display = "none");
 });
+
+updateJourney();

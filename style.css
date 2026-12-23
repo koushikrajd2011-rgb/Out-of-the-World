@@ -1,14 +1,9 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
@@ -18,9 +13,8 @@ body {
     overflow-x: hidden;
 }
 
-.top-bar {
+.top-bar, .bottom-bar {
     position: fixed;
-    top: 0;
     left: 0;
     width: 100%;
     padding: 25px 40px;
@@ -31,61 +25,40 @@ body {
     pointer-events: none;
 }
 
-.top-bar h1 {
-    font-size: 15px;
-    letter-spacing: 4px;
-    font-weight: 700;
-}
+.top-bar { top: 0; }
+.bottom-bar { bottom: 0; gap: 20px; font-size: 10px; letter-spacing: 2px; color: #aaa; }
 
-.top-bar span {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: #aaa;
-}
+.top-bar h1 { font-size: 15px; letter-spacing: 4px; }
+.top-bar span { font-size: 11px; letter-spacing: 3px; color: #aaa; }
 
-.journey {
-    height: 700vh;
-    position: relative;
-}
+.journey { height: 700vh; }
 
 .camera {
-    height: 100vh;
-    width: 100%;
     position: sticky;
     top: 0;
+    height: 100vh;
     overflow: hidden;
     background: #000;
 }
 
-.scenes {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
+.scenes, .scene { position: absolute; inset: 0; }
 
 .scene {
-    position: absolute;
-    inset: 0;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     opacity: 0;
     transform: scale(1.08);
-    transition: opacity 0.5s ease, transform 0.8s ease;
+    transition: opacity .5s, transform .8s;
     pointer-events: none;
 }
 
-.scene.active {
-    opacity: 1;
-    transform: scale(1);
-    pointer-events: auto;
-}
+.scene.active { pointer-events: auto; }
 
-.scene img {
+.scene > img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    position: absolute;
 }
 
 .scene h2 {
@@ -95,160 +68,98 @@ body {
     transform: translateX(-50%);
     font-size: clamp(20px, 3vw, 38px);
     letter-spacing: 8px;
-    font-weight: 500;
-    text-align: center;
     text-shadow: 0 2px 20px black;
     white-space: nowrap;
     z-index: 3;
 }
 
-.planet-hotspots {
+.solar-system-frame {
     position: absolute;
+    width: min(100vw, 133.333vh);
+    aspect-ratio: 4 / 3;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.solar-system-frame img {
     width: 100%;
     height: 100%;
-    z-index: 5;
+    position: absolute;
 }
+
+.planet-hotspots { position: absolute; inset: 0; z-index: 5; }
 
 .planet {
     position: absolute;
-    width: 35px;
-    height: 35px;
     transform: translate(-50%, -50%);
-    border: 1px solid transparent;
     border-radius: 50%;
     background: transparent;
+    border: 1px solid transparent;
     cursor: pointer;
 }
 
-.planet:hover,
-.planet:focus-visible {
-    border-color: white;
-    background: rgba(255, 255, 255, 0.15);
+.planet:hover, .planet:focus-visible {
+    background: #ffffff20;
+    border-color: #ffffffaa;
     outline: none;
 }
+
+.mercury { left: 7.3%; top: 20.1%; width: 5%; height: 6%; }
+.venus   { left: 10.7%; top: 25.9%; width: 7%; height: 9%; }
+.earth   { left: 15.1%; top: 22.1%; width: 7%; height: 9%; }
+.mars    { left: 19.7%; top: 24.9%; width: 5%; height: 7%; }
+.jupiter { left: 37.5%; top: 36.4%; width: 34%; height: 45%; }
+.saturn  { left: 61.7%; top: 55.6%; width: 32%; height: 30%; }
+.uranus  { left: 69.3%; top: 23.4%; width: 13%; height: 17%; }
+.neptune { left: 81.3%; top: 20.2%; width: 12%; height: 16%; }
 
 .planet-tooltip {
     display: none;
     position: fixed;
-    z-index: 30;
     width: 220px;
     padding: 15px;
-
-    background: rgba(8, 12, 25, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 30;
+    background: #080c19ed;
+    border: 1px solid #ffffff4d;
     border-radius: 8px;
-
-    color: white;
     font-size: 12px;
     line-height: 1.6;
-
     pointer-events: none;
     backdrop-filter: blur(12px);
 }
 
-.planet-tooltip strong {
-    display: block;
-    font-size: 15px;
-    margin-bottom: 5px;
-    letter-spacing: 1px;
-}
-
-.planet-tooltip p {
-    color: #bbb;
-}
-
-.warp-effect {
-    position: absolute;
-    inset: -50%;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 8;
-    background: repeating-linear-gradient(
-        90deg,
-        transparent 0px,
-        transparent 45px,
-        rgba(255, 255, 255, 0.6) 47px,
-        transparent 49px
-    );
-    transform: scale(0.2);
-}
-
-.camera.warping .warp-effect {
-    animation: warp 0.55s ease-out;
-}
+.planet-tooltip strong { display: block; font-size: 15px; margin-bottom: 5px; }
+.planet-tooltip p { color: #bbb; }
 
 @keyframes warp {
-    0% {
-        opacity: 0;
-        transform: scale(0.2);
-    }
-
-    35% {
-        opacity: 0.7;
-    }
-
-    100% {
-        opacity: 0;
-        transform: scale(1.8);
-    }
+    35% { opacity: .7; }
+    100% { opacity: 0; transform: scale(1.8); }
 }
 
-.bottom-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 25px 40px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    z-index: 20;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #aaa;
-    pointer-events: none;
-}
-
-.progress-track {
-    flex: 1;
-    height: 2px;
-    background: #333;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: white;
-    transition: width 0.2s ease;
-}
+.progress-track { flex: 1; height: 2px; background: #333; }
+.progress-fill { height: 100%; width: 0; background: white; transition: width .2s; }
 
 @media (max-width: 600px) {
-    .top-bar,
-    .bottom-bar {
-        padding: 18px;
-    }
+    .top-bar, .bottom-bar { padding: 18px; }
+    .top-bar h1 { font-size: 11px; letter-spacing: 2px; }
+    .scene h2 { font-size: 18px; letter-spacing: 4px; }
+    .bottom-bar { gap: 10px; font-size: 8px; }
+    .planet-tooltip { width: 190px; }
+}
 
-    .top-bar h1 {
-        font-size: 11px;
-        letter-spacing: 2px;
-    }
+#fastrvl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 15;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+}
 
-    .top-bar span {
-        font-size: 9px;
-    }
-
-    .scene h2 {
-        font-size: 18px;
-        letter-spacing: 4px;
-    }
-
-    .bottom-bar {
-        gap: 10px;
-        font-size: 8px;
-    }
-
-    .planet {
-        width: 28px;
-        height: 28px;
-    }
+#fastrvl.playing {
+    opacity: 1;
 }
