@@ -1,0 +1,131 @@
+
+<html>
+<head>
+    <title>Out of the World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <audio hidden autoplay loop>
+    <source src="spacemusic.mp3">
+  </audio>
+
+    <header class="top-bar">
+        <h1>Out of the World</h1>
+        <span id="location">EARTH</span>
+    </header>
+
+    <main class="journey">
+
+        <div class="camera" id="camera">
+
+            <div class="scenes">
+
+                <section class="scene active">
+                    <img src="space_pictures/earth.jpeg" alt="Earth">
+                    <h2>EARTH</h2>
+                </section>
+
+                <div class="planet-hotspots">
+
+    <button class="planet"
+        data-name="Mercury"
+        data-description="Adf"
+        style="left:22%; top:25%;">
+    </button>
+
+    <button class="planet"
+        data-name="Venus"
+        data-description="soo"
+        style="left:50%; top:25%;">
+    </button>
+
+    <button class="planet"
+        data-name="Earth"
+        data-description="smt."
+        style="left:78%; top:25%;">
+    </button>
+
+    <button class="planet"
+        data-name="Mars"
+        data-description="sj"
+        style="left:22%; top:50%;">
+    </button>
+
+    <button class="planet"
+        data-name="Jupiter"
+        data-description="soon"
+        style="left:50%; top:50%;">
+     </button>
+
+    <button class="planet"
+        data-name="Saturn"
+        data-description="soon"
+        style="left:78%; top:50%;">
+    </button>
+
+    <button class="planet"
+        data-name="Uranus"
+        data-description="soon"
+        style="left:35%; top:75%;">
+    </button>
+
+    <button class="planet"
+        data-name="Neptune"
+        data-description="sie."
+        style="left:65%; top:75%;">
+    </button>
+
+           </div>
+
+                    <h2>SOLAR SYSTEM</h2>
+                </section>
+
+                <section class="scene">
+                    <img src="space_pictures/milkyway.jpeg" alt="Milky Way">
+                    <h2>MILKY WAY</h2>
+                </section>
+
+                <section class="scene">
+                    <img src="space_pictures/virgo.webp" alt="Virgo Supercluster">
+                    <h2>VIRGO SUPERCLUSTER</h2>
+                </section>
+
+                <section class="scene">
+                    <img src="space_pictures/cosmicweb.jpg" alt="Cosmic Web">
+                    <h2>COSMIC WEB</h2>
+                </section>
+
+                <section class="scene">
+                    <img src="space_pictures/deepuniverse.jpeg" alt="Deep Universe">
+                    <h2>DEEP UNIVERSE</h2>
+                </section>
+
+                <section class="scene">
+                    <img src="space_pictures/black hole.jpg" alt="Black Hole">
+                    <h2>BLACK HOLE</h2>
+                </section>
+
+            </div>
+
+            <div class="warp-effect"></div>
+            <div class="planet-tooltip" id="planetTooltip"></div>
+
+        </div>
+
+    </main>
+
+    <footer class="bottom-bar">
+        <span id="progressText">1 / 7</span>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <span>Scroll to Explore</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
